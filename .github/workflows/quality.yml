@@ -9,13 +9,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.9', '3.12', '3.14']
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: ${{ matrix.python }}
+          version: '0.13.9'
+      - name: Install a portable Python toolchain
+        run: |
+          uv venv --managed-python --python '${{ matrix.python }}' --seed .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
       - run: pip install -e '.[dev]'
       - run: ruff check . && ruff format --check .
       - run: mypy src
