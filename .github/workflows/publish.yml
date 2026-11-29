@@ -1,0 +1,23 @@
+name: Publish Python package
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+      - run: ruff check . && ruff format --check . && mypy src
+      - run: pytest --cov
+      - run: python -m build && twine check dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1
