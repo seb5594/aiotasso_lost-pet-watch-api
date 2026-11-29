@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aiotasso-tierregister"
-version = "0.1.0"
+version = "2026.11.29"
 description = "Async access to public TASSO e.V. missing-pet notices"
 readme = "README.md"
 requires-python = ">=3.9"
