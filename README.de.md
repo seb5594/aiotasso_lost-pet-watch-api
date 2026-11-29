@@ -4,6 +4,15 @@ Asynchrone Python-Bibliothek für die öffentlichen TASSO-Suchmeldungen vermisst
 Unabhängiges Community-Projekt ohne Verbindung zu TASSO e.V.; kein Zugriff auf private
 Halterdaten, keine Registrierung und kein automatisches Absenden von Sichtungen.
 
+> [!WARNING]
+> **Ein persönliches Wort an alle, die glauben, schwarze Katzen bringen Unglück:**
+>
+> Ich habe dieses Projekt ins Leben gerufen, um vermissten Tieren zu helfen und sie wieder nach Hause zu bringen. Schwarze Katzen verdienen genauso viel Liebe und Schutz wie jedes andere Tier.
+>
+> Falls du auf die Idee kommst, dieses Werkzeug aus Spaß, Langeweile oder Aberglauben zu missbrauchen, um schwarze Katzen zu jagen oder ihnen etwas anzutun: Lass verdammt noch mal die Finger davon! Und möge Satan dich dann völlig unerwartet im Schlaf heimsuchen und dir die Hölle auf Erden bereiten!!!
+>
+> **Helft diesen Tieren. Sie haben schon genug Angst.**
+
 Installation nach Veröffentlichung: `pip install aiotasso-tierregister` (Python ≥ 3.9).
 Beispiel und vollständige API-Hinweise: [English README](README.md).
 
