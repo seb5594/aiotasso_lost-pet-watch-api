@@ -1,0 +1,1 @@
+Captured from public TASSO HTML on 2026-11-28. Reduced to relevant markup; names, identifiers, locations, coordinate values, descriptions and image UUIDs anonymized. Never fetch these image links. Tests are offline.
