@@ -4,6 +4,15 @@ An asynchronous Python client for **public missing-pet notices from TASSO e.V.**
 This independent community project is not affiliated with TASSO. It does not access private
 owner records, register animals or submit sighting forms.
 
+> [!WARNING]
+> **A personal message to anyone who believes black cats bring bad luck:**
+>
+> I created this project to help missing animals find their way home. Black cats deserve just as much love and protection as any other animal.
+>
+> If you even think about abusing this tool for fun, out of boredom, or because of superstition to hunt black cats or hurt them: Keep your damn hands off it! And may Satan haunt you in your sleep when you least expect it and make your life hell on earth!!!
+>
+> **Help these animals. They are scared enough already.**
+
 ```python
 import asyncio
 from aiotasso_tierregister import TassoClient, SearchFilter
