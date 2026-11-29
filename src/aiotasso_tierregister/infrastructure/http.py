@@ -95,8 +95,7 @@ class HttpTransport:
                 timeout=self._timeout,
                 allow_redirects=False,
                 headers={
-                    "User-Agent": "aiotasso-tierregister/0.1.0 "
-                    "(+https://github.com/seb5594/aiotasso_tierregister)",
+                    "User-Agent": "aiotasso-tierregister",
                     "Accept": "text/html",
                     "Accept-Language": "de-DE,de;q=0.9",
                 },
