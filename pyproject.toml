@@ -14,8 +14,8 @@ authors = [{name = "seb5594"}]
 dependencies = ["aiohttp>=3.7.4,<4", "beautifulsoup4>=4.9,<5"]
 
 [project.urls]
-Repository = "https://github.com/seb5594/lost-pet-watch-api"
-Issues = "https://github.com/seb5594/lost-pet-watch-api/issues"
+Repository = "https://github.com/seb5594/aiotasso_lost-pet-watch-api"
+Issues = "https://github.com/seb5594/aiotasso_lost-pet-watch-api/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "pytest-asyncio>=0.21", "pytest-cov", "ruff", "mypy>=1.13,<1.19", "types-beautifulsoup4", "aioresponses", "build", "twine"]
