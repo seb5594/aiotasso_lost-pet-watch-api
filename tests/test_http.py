@@ -79,7 +79,9 @@ async def test_custom_user_agent_identifies_the_rebranded_library():
         async with TassoClient(min_interval=0) as client:
             assert await client._transport.get(URL) == ("ok", URL)
         call = next(calls[0] for (method, _url), calls in mock.requests.items() if method == "GET")
-        assert call.kwargs["headers"]["User-Agent"] == "Lost Pet Watch API (aiotasso_lost-pet-watch-api)"
+        assert call.kwargs["headers"]["User-Agent"] == (
+            "Lost Pet Watch API (aiotasso_lost-pet-watch-api)"
+        )
 
 
 @pytest.mark.parametrize("status", [403, 404, 410])
