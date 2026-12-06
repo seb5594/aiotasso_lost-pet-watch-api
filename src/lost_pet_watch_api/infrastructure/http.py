@@ -95,7 +95,7 @@ class HttpTransport:
                 timeout=self._timeout,
                 allow_redirects=False,
                 headers={
-                    "User-Agent": "aiotasso-tierregister",
+                    "User-Agent": "Lost Pet Watch API (aiotasso_lost-pet-watch-api)",
                     "Accept": "text/html",
                     "Accept-Language": "de-DE,de;q=0.9",
                 },

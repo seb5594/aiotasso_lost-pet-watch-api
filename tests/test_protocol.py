@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from aiotasso_tierregister import (
+from lost_pet_watch_api import (
     SearchFilter,
     Species,
     create_sighting_draft,
@@ -15,13 +15,13 @@ from aiotasso_tierregister import (
     validate_identifier,
     validate_snr,
 )
-from aiotasso_tierregister.domain.errors import (
+from lost_pet_watch_api.domain.errors import (
     TassoNotFoundError,
     TassoParseError,
     TassoValidationError,
 )
-from aiotasso_tierregister.infrastructure.parser import HtmlParser, _date, _image
-from aiotasso_tierregister.infrastructure.urls import safe_url
+from lost_pet_watch_api.infrastructure.parser import HtmlParser, _date, _image
+from lost_pet_watch_api.infrastructure.urls import safe_url
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -161,7 +161,7 @@ def test_truncated_cards_and_broken_embedded_images():
 
 
 def test_official_assistance_links():
-    from aiotasso_tierregister import get_reporting_links
+    from lost_pet_watch_api import get_reporting_links
 
     links = get_reporting_links()
     assert "notice" not in links and links["hotline"] == "tel:+496190937300"

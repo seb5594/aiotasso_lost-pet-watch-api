@@ -1,16 +1,13 @@
-"""Asynchronous access to public TASSO e.V. missing-pet notices."""
+"""Backward-compatible import alias for :mod:`lost_pet_watch_api`."""
 
-from .api import (
+from lost_pet_watch_api import (
+    MissingPetReport,
+    SearchFilter,
+    SearchPage,
+    SearchSnapshot,
+    SortOrder,
+    Species,
     TassoClient,
-    create_sighting_draft,
-    detail_url,
-    distance_km,
-    get_reporting_links,
-    search_url,
-    validate_identifier,
-    validate_snr,
-)
-from .domain.errors import (
     TassoConnectionError,
     TassoError,
     TassoNotFoundError,
@@ -18,14 +15,13 @@ from .domain.errors import (
     TassoRateLimitError,
     TassoTimeoutError,
     TassoValidationError,
-)
-from .domain.models import (
-    MissingPetReport,
-    SearchFilter,
-    SearchPage,
-    SearchSnapshot,
-    SortOrder,
-    Species,
+    create_sighting_draft,
+    detail_url,
+    distance_km,
+    get_reporting_links,
+    search_url,
+    validate_identifier,
+    validate_snr,
 )
 
 __all__ = [
