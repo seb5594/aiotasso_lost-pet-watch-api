@@ -78,9 +78,7 @@ async def test_custom_user_agent_identifies_the_rebranded_library():
         mock.get(URL, body="ok", content_type="text/html")
         async with TassoClient(min_interval=0) as client:
             assert await client._transport.get(URL) == ("ok", URL)
-        call = next(
-            calls[0] for (method, _url), calls in mock.requests.items() if method == "GET"
-        )
+        call = next(calls[0] for (method, _url), calls in mock.requests.items() if method == "GET")
         assert call.kwargs["headers"]["User-Agent"] == "Lost Pet Watch API (lost-pet-watch-api)"
 
 
