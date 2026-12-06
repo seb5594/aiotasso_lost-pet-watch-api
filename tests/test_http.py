@@ -12,15 +12,15 @@ import aioresponses.core as response_core
 import pytest
 from aioresponses import aioresponses
 
-from aiotasso_tierregister import SearchFilter, TassoClient, detail_url, search_url
-from aiotasso_tierregister.domain.errors import (
+from lost_pet_watch_api import SearchFilter, TassoClient, detail_url, search_url
+from lost_pet_watch_api.domain.errors import (
     TassoConnectionError,
     TassoRateLimitError,
     TassoTimeoutError,
     TassoValidationError,
 )
-from aiotasso_tierregister.infrastructure.http import HttpTransport, retry_delay
-from aiotasso_tierregister.infrastructure.source import WebsiteSource
+from lost_pet_watch_api.infrastructure.http import HttpTransport, retry_delay
+from lost_pet_watch_api.infrastructure.source import WebsiteSource
 
 URL = "https://www.tasso.net/test"
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -41,7 +41,7 @@ def no_delays(monkeypatch):
         "stream_reader_factory",
         lambda loop: aiohttp.StreamReader(Mock(_reading_paused=False), limit=2**16, loop=loop),
     )
-    with patch("aiotasso_tierregister.infrastructure.http.asyncio.sleep", new=AsyncMock()):
+    with patch("lost_pet_watch_api.infrastructure.http.asyncio.sleep", new=AsyncMock()):
         yield
 
 
@@ -71,6 +71,17 @@ async def test_facade_and_session_ownership():
         assert not session.closed
     with pytest.raises(TassoConnectionError):
         await client._transport.get(URL)
+
+
+async def test_custom_user_agent_identifies_the_rebranded_library():
+    with aioresponses() as mock:
+        mock.get(URL, body="ok", content_type="text/html")
+        async with TassoClient(min_interval=0) as client:
+            assert await client._transport.get(URL) == ("ok", URL)
+        call = next(
+            calls[0] for (method, _url), calls in mock.requests.items() if method == "GET"
+        )
+        assert call.kwargs["headers"]["User-Agent"] == "Lost Pet Watch API (lost-pet-watch-api)"
 
 
 @pytest.mark.parametrize("status", [403, 404, 410])

@@ -9,7 +9,7 @@ register, owner address or authentication endpoint is queried.
 The ASP.NET search form translates selections into GET query parameters. Results are
 rendered in the response HTML, ten notices per page. JavaScript replaces preview images
 and creates map markers; it is parsed as narrowly defined data, never executed.
-`User-Agent: aiotasso-tierregister`, `Accept: text/html` and German language are sent.
+`User-Agent: Lost Pet Watch API (lost-pet-watch-api)`, `Accept: text/html` and German language are sent.
 Some generic clients received HTTP 410 during investigation; this remains a visible
 connection error, never an empty search. `lang=de-DE` stabilizes field labels.
 

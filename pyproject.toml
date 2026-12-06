@@ -3,9 +3,9 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aiotasso-tierregister"
-version = "2026.11.29"
-description = "Async access to public TASSO e.V. missing-pet notices"
+name = "lost-pet-watch-api"
+version = "2026.12.06"
+description = "Async Lost Pet Watch API client for public missing-pet notices from TASSO e.V."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -14,8 +14,8 @@ authors = [{name = "seb5594"}]
 dependencies = ["aiohttp>=3.7.4,<4", "beautifulsoup4>=4.9,<5"]
 
 [project.urls]
-Repository = "https://github.com/seb5594/aiotasso_tierregister"
-Issues = "https://github.com/seb5594/aiotasso_tierregister/issues"
+Repository = "https://github.com/seb5594/lost-pet-watch-api"
+Issues = "https://github.com/seb5594/lost-pet-watch-api/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "pytest-asyncio>=0.21", "pytest-cov", "ruff", "mypy>=1.13,<1.19", "types-beautifulsoup4", "aioresponses", "build", "twine"]
@@ -24,6 +24,7 @@ dev = ["pytest>=7", "pytest-asyncio>=0.21", "pytest-cov", "ruff", "mypy>=1.13,<1
 where = ["src"]
 
 [tool.setuptools.package-data]
+lost_pet_watch_api = ["py.typed"]
 aiotasso_tierregister = ["py.typed"]
 
 [tool.pytest.ini_options]
@@ -43,7 +44,7 @@ strict = true
 files = ["src"]
 
 [tool.coverage.run]
-source = ["aiotasso_tierregister"]
+source = ["lost_pet_watch_api"]
 branch = true
 
 [tool.coverage.report]

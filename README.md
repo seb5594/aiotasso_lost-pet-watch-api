@@ -1,6 +1,6 @@
-# aiotasso-tierregister
+# Lost Pet Watch API
 
-An asynchronous Python client for **public missing-pet notices from TASSO e.V.**
+An asynchronous Python client for public missing-pet notices from TASSO e.V., maintained as part of **Lost Pet Watch**.
 This independent community project is not affiliated with TASSO. It does not access private
 owner records, register animals or submit sighting forms.
 
@@ -15,7 +15,7 @@ owner records, register animals or submit sighting forms.
 
 ```python
 import asyncio
-from aiotasso_tierregister import TassoClient, SearchFilter
+from lost_pet_watch_api import TassoClient, SearchFilter
 
 
 async def main():
@@ -37,7 +37,8 @@ async def main():
 asyncio.run(main())
 ```
 
-Install with `pip install aiotasso-tierregister`. Python 3.9 or newer is required.
+Install with `pip install lost-pet-watch-api` (Python 3.9 or newer). The former
+`aiotasso_tierregister` import remains as a compatibility alias.
 For development: `pip install -e '.[dev]'`, `ruff check .`, `mypy`, and
 `pytest --cov --cov-report=term-missing`.
 

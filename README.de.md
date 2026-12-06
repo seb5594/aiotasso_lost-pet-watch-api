@@ -1,6 +1,6 @@
-# aiotasso-tierregister
+# Lost Pet Watch API
 
-Asynchrone Python-Bibliothek für die öffentlichen TASSO-Suchmeldungen vermisster Tiere.
+Asynchrone Python-Bibliothek für öffentliche TASSO-Suchmeldungen vermisster Tiere als API-Komponente von **Lost Pet Watch**.
 Unabhängiges Community-Projekt ohne Verbindung zu TASSO e.V.; kein Zugriff auf private
 Halterdaten, keine Registrierung und kein automatisches Absenden von Sichtungen.
 
@@ -13,7 +13,8 @@ Halterdaten, keine Registrierung und kein automatisches Absenden von Sichtungen.
 >
 > **Helft diesen Tieren. Sie haben schon genug Angst.**
 
-Installation nach Veröffentlichung: `pip install aiotasso-tierregister` (Python ≥ 3.9).
+Installation: `pip install lost-pet-watch-api` (Python ≥ 3.9). Der frühere Import
+`aiotasso_tierregister` bleibt als Kompatibilitäts-Alias verfügbar.
 Beispiel und vollständige API-Hinweise: [English README](README.md).
 
 `TassoClient.search_missing_pets(SearchFilter(...))` liefert Treffer und ausdrücklich

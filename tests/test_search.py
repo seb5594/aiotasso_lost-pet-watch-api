@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from aiotasso_tierregister import MissingPetReport, SearchFilter, SearchPage, Species
-from aiotasso_tierregister.application.search import SearchService, distance_km, filter_report
-from aiotasso_tierregister.domain.errors import TassoValidationError
+from lost_pet_watch_api import MissingPetReport, SearchFilter, SearchPage, Species
+from lost_pet_watch_api.application.search import SearchService, distance_km, filter_report
+from lost_pet_watch_api.domain.errors import TassoValidationError
 
 TODAY = date(2026, 11, 28)
 PET = MissingPetReport(
